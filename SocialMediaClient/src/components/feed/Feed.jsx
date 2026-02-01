@@ -7,21 +7,43 @@ import { AuthContext } from "../../context/AuthContext";
 
 export default function Feed({ username }) {
   const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const { user } = useContext(AuthContext);
 
   useEffect(() => {
     const fetchPosts = async () => {
-      const res = username
-        ? await axios.get("/posts/profile/" + username)
-        : await axios.get("posts/timeline/" + user._id);
-      setPosts(
-        res.data.sort((p1, p2) => {
-          return new Date(p2.createdAt) - new Date(p1.createdAt);
-        })
-      );
+      if (!user) return; // Don't fetch if user is not available
+      try {
+        const res = username
+          ? await axios.get("/posts/profile/" + username)
+          : await axios.get("posts/timeline/" + user._id);
+        setPosts(
+          res.data.sort((p1, p2) => {
+            return new Date(p2.createdAt) - new Date(p1.createdAt);
+          })
+        );
+      } catch (err) {
+        console.error("Error fetching posts:", err);
+      } finally {
+        setLoading(false);
+      }
     };
     fetchPosts();
-  }, [username, user._id]);
+  }, [username, user]);
+
+  if (!user)
+    return (
+      <div className="feed">
+        <div className="feedWrapper">Please log in to view posts.</div>
+      </div>
+    );
+  if (loading)
+    return (
+      <div className="feed">
+        <div className="feedWrapper">Loading...</div>
+      </div>
+    );
+
   return (
     <div className="feed">
       <div className="feedWrapper">
