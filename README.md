@@ -1,165 +1,82 @@
-# Spectra Social Media Application
+# Spectra: Social Media Application
 
-A full-stack social media application built with the MERN stack (MongoDB, Express.js, React, Node.js) featuring real-time messaging, post sharing, and user interactions.
+A full-stack social media app on the MERN stack. Users can sign up, share posts with images, follow other users, see a timeline, and chat in real time.
 
-## 🌟 Features
+## Features
 
-- User authentication (register/login)
-- Create, edit, and delete posts
-- Like and comment on posts
-- Follow/Unfollow users
-- Real-time messaging using Socket.IO
-- Image uploads
-- Responsive design with Material-UI
-- Secure authentication with JWT
+- Register and log in (passwords hashed with bcrypt)
+- Create, edit, delete and like posts, with image upload
+- Follow and unfollow users, view profiles and a friends list
+- Home timeline built from followed users
+- Real-time one-to-one messaging and online-user list over Socket.IO
+- React front end with Material-UI components
 
-## 🏗️ Project Structure
+## Tech stack
+
+- **Front end:** React 18, React Router, Material-UI, Axios, socket.io-client
+- **API:** Node.js, Express 4, MongoDB with Mongoose, Multer, Helmet, Morgan
+- **Real time:** a separate Socket.IO server
+
+## Screenshots
+
+_Screenshots and a short demo video will be added here._
+
+## Project structure
 
 ```
-Spectra-Social_Media_Application/
-├── SocialMediaAPI/           # Backend API server
-│   ├── models/              # MongoDB models
-│   ├── routes/              # API routes
-│   ├── uploads/             # Uploaded images
-│   ├── .env                 # Environment variables
-│   ├── index.js             # Main server file
-│   └── package.json
-│
-├── SocialMediaClient/        # Frontend React application
-│   ├── public/              # Static files
-│   ├── src/
-│   │   ├── components/      # Reusable components
-│   │   ├── context/         # React context
-│   │   ├── pages/           # Page components
-│   │   └── App.js           # Main App component
-│   └── package.json
-│
-└── socket/                  # Socket.IO server for real-time features
-    └── index.js            # Socket server implementation
+SocialMediaAPI/      Express + MongoDB REST API (port 8800)
+SocialMediaClient/   React app (port 3000)
+socket/              Socket.IO server for chat and presence (port 8900)
 ```
 
-## 🚀 Getting Started
+## Run it locally
 
-### Prerequisites
+Prerequisites: Node.js 18+ and a MongoDB database (local or Atlas free tier).
 
-- Node.js (v14 or higher)
-- npm or yarn
-- MongoDB Atlas account or local MongoDB instance
+```bash
+git clone https://github.com/MuhammadYaafay/Spectra-Social_Media_Application.git
+cd Spectra-Social_Media_Application
+```
 
-### Backend Setup
-
-1. Navigate to the backend directory:
+1. **API**
    ```bash
    cd SocialMediaAPI
-   ```
-
-2. Install dependencies:
-   ```bash
    npm install
-   ```
-
-3. Create a `.env` file in the `SocialMediaAPI` directory with the following variables:
-   ```
-   MONGO_URL=your_mongodb_connection_string
-   JWT_SECRET=your_jwt_secret_key
-   PORT=8800
-   ```
-
-4. Start the backend server:
-   ```bash
+   cp .env.example .env     # set MONGO_URL to your own database
    npm start
    ```
-   The API will be available at `http://localhost:8800`
-
-### Frontend Setup
-
-1. Navigate to the frontend directory:
-   ```bash
-   cd SocialMediaClient
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Create a `.env` file in the `SocialMediaClient` directory:
-   ```
-   REACT_APP_API_URL=http://localhost:8800/api
-   ```
-
-4. Start the development server:
-   ```bash
-   npm start
-   ```
-   The application will be available at `http://localhost:3000`
-
-### Socket Server Setup
-
-1. Navigate to the socket directory:
+2. **Socket server** (new terminal)
    ```bash
    cd socket
-   ```
-
-2. Install dependencies:
-   ```bash
    npm install
-   ```
-
-3. Start the socket server:
-   ```bash
    npm start
    ```
-   The socket server will run on port 8900
+3. **Client** (new terminal)
+   ```bash
+   cd SocialMediaClient
+   npm install
+   cp .env.example .env
+   npm start
+   ```
+   Open http://localhost:3000.
 
-## 🛠️ Technologies Used
+## Environment variables
 
-### Backend
-- Node.js & Express.js
-- MongoDB with Mongoose
-- JWT for authentication
-- Multer for file uploads
-- Socket.IO for real-time features
+| File | Variable | Purpose |
+|---|---|---|
+| `SocialMediaAPI/.env` | `MONGO_URL` | Your MongoDB connection string |
+| `SocialMediaClient/.env` | `REACT_APP_PUBLIC_FOLDER` | Base URL for images served by the API, for example `http://localhost:8800/images/` |
 
-### Frontend
-- React.js
-- React Router for navigation
-- Material-UI for UI components
-- Axios for API requests
-- Socket.IO client for real-time updates
-- TimeAgo for relative timestamps
+Real `.env` files are ignored by git. Never commit one.
 
-## 📝 API Endpoints
+## API overview
 
-### Auth
-- `POST /api/auth/register` - Register a new user
-- `POST /api/auth/login` - User login
+All routes are under `/api`: `auth` (register, login), `users` (update, delete, get, friends, follow, unfollow, online), `posts` (create, update, delete, like, get, timeline, profile posts), `conversations`, `messages`, plus `POST /api/upload` for images.
 
-### Users
-- `GET /api/users` - Get all users
-- `GET /api/users/:id` - Get a specific user
-- `PUT /api/users/:id` - Update user
-- `PUT /api/users/:id/follow` - Follow a user
-- `PUT /api/users/:id/unfollow` - Unfollow a user
+## Known limitations
 
-### Posts
-- `GET /api/posts` - Get all posts
-- `GET /api/posts/:id` - Get a specific post
-- `POST /api/posts` - Create a new post
-- `PUT /api/posts/:id` - Update a post
-- `DELETE /api/posts/:id` - Delete a post
-- `PUT /api/posts/:id/like` - Like/Unlike a post
+This was built as a learning project. Login does not issue tokens or sessions yet, so the API routes are not protected. Adding JWT auth is the obvious next step.
 
-### Messages
-- `GET /api/messages/:conversationId` - Get messages in a conversation
-- `POST /api/messages` - Send a message
+## Project note
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- Material-UI for the awesome UI components
-- Socket.IO for real-time functionality
-- All the open-source libraries that made this project possible
+Personal project for practising full-stack development and real-time features.
